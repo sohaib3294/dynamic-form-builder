@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dynamic Form Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Dynamic Form Builder</h1>
+
+  <!-- Plus button -->
+  <button id="plusBtn" onclick="showPopup()">+</button>
+
+  <!-- Popup (hidden in the start) -->
+  <div id="popup">
+    <p>What do you want to add?</p>
+    <button onclick="addEmail()">Email Field</button>
+    <button onclick="addCheckbox()">Checkbox</button>
+    <button onclick="addRadio()">Radio Button</button>
+  </div>
+
+  <!-- The form where new fields will come -->
+  <div id="myForm"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

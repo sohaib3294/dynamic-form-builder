@@ -1,0 +1,36 @@
+body {
+  font-family: Arial;
+  text-align: center;
+}
+
+#plusBtn {
+  font-size: 25px;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+}
+
+#popup {
+  display: none;
+  border: 1px solid black;
+  width: 250px;
+  margin: 10px auto;
+  padding: 10px;
+}
+
+#popup button {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
+  cursor: pointer;
+}
+
+#myForm {
+  margin-top: 20px;
+}
+
+input {
+  margin: 5px;
+  padding: 5px;
+}
