@@ -1,27 +1,93 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dynamic Form Builder</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <main class="wrap">
+    <header>
+      <h1>Dynamic Form Builder</h1>
+      <p class="sub">Design a form field by field, test it in the live preview, then export it as a JSON schema. Your draft is saved in this browser.</p>
+    </header>
 
-  <h1>Dynamic Form Builder</h1>
+    <div class="layout">
+      <section class="card" aria-labelledby="builderHeading">
+        <h2 id="builderHeading">1. Build</h2>
 
-  <!-- Plus button -->
-  <button id="plusBtn" onclick="showPopup()">+</button>
+        <label class="field-label" for="formTitle">Form title</label>
+        <input id="formTitle" type="text" maxlength="80" placeholder="e.g. Internship Application" />
 
-  <!-- Popup (hidden in the start) -->
-  <div id="popup">
-    <p>What do you want to add?</p>
-    <button onclick="addEmail()">Email Field</button>
-    <button onclick="addCheckbox()">Checkbox</button>
-    <button onclick="addRadio()">Radio Button</button>
-  </div>
+        <form id="addForm" novalidate>
+          <label class="field-label" for="fieldLabel">Field label *</label>
+          <input id="fieldLabel" type="text" maxlength="80" placeholder="e.g. Full Name" />
 
-  <!-- The form where new fields will come -->
-  <div id="myForm"></div>
+          <label class="field-label" for="fieldType">Field type</label>
+          <select id="fieldType">
+            <option value="text">Text</option>
+            <option value="email">Email</option>
+            <option value="number">Number</option>
+            <option value="textarea">Long text (textarea)</option>
+            <option value="select">Dropdown (select)</option>
+            <option value="checkbox">Checkbox</option>
+            <option value="date">Date</option>
+          </select>
 
+          <div id="placeholderRow">
+            <label class="field-label" for="fieldPlaceholder">Placeholder (optional)</label>
+            <input id="fieldPlaceholder" type="text" maxlength="80" placeholder="Hint shown inside the field" />
+          </div>
+
+          <div id="optionsRow" hidden>
+            <label class="field-label" for="fieldOptions">Dropdown options * (one per line)</label>
+            <textarea id="fieldOptions" rows="4" placeholder="Lahore&#10;Karachi&#10;Islamabad"></textarea>
+          </div>
+
+          <label class="check-row">
+            <input id="fieldRequired" type="checkbox" />
+            Required field
+          </label>
+
+          <p id="addError" class="error" role="alert" hidden></p>
+          <button type="submit" class="btn primary">Add field</button>
+        </form>
+
+        <h3>Fields <span id="fieldCount" class="muted"></span></h3>
+        <ul id="fieldList" class="field-list"></ul>
+        <p id="emptyNote" class="muted">No fields yet — add your first field above, or load the sample form.</p>
+
+        <div class="row">
+          <button id="sampleBtn" type="button" class="btn">Load sample form</button>
+          <button id="clearBtn" type="button" class="btn danger">Clear all</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="previewHeading">
+        <h2 id="previewHeading">2. Live preview &amp; test</h2>
+        <h3 id="previewTitle">Untitled form</h3>
+        <form id="previewForm" novalidate></form>
+        <p id="previewEmpty" class="muted">The preview appears here as soon as you add a field.</p>
+        <div class="row">
+          <button id="testSubmitBtn" type="button" class="btn primary" hidden>Test submit</button>
+        </div>
+        <pre id="submitResult" class="result" aria-live="polite" hidden></pre>
+
+        <h2 class="export-heading">3. Export JSON schema</h2>
+        <pre id="schemaOut" class="result"></pre>
+        <div class="row">
+          <button id="copyBtn" type="button" class="btn">Copy JSON</button>
+          <button id="downloadBtn" type="button" class="btn">Download .json</button>
+        </div>
+        <p id="exportStatus" class="muted" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <footer class="muted">Built with vanilla HTML, CSS and JavaScript. Field logic is unit-tested with Node.</footer>
+  </main>
+
+  <script src="logic.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
